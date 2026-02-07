@@ -146,6 +146,12 @@ class Goal(BaseModel):
     parent_version: str | None = None
     evolution_reason: str | None = None
 
+    # Preview approval (set when user approves a preview before generation)
+    approved_preview: dict[str, Any] | None = Field(
+        default=None,
+        description="Preview approved before generation, used as structural hint for builder",
+    )
+
     # Timestamps
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)

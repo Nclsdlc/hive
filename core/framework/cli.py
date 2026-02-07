@@ -82,6 +82,11 @@ def main():
 
     register_testing_commands(subparsers)
 
+    # Register preview commands (preview)
+    from framework.builder.preview_cli import register_preview_commands
+
+    register_preview_commands(subparsers)
+
     args = parser.parse_args()
 
     if hasattr(args, "func"):
